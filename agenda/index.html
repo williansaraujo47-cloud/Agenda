@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Serviços W.I.L</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3652/3652191.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h2 id="monthDisplay"></h2>
+            <div class="nav-btns">
+                <button id="backButton">Anterior</button>
+                <button id="nextButton">Próximo</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            
+            <section class="calendar-section">
+                <div id="weekdays">
+                    <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+                <div id="calendar"></div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="dashboard">
+                    <h3>📋 Painel de Agendamentos</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Cliente</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsList">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Agendar para: <span id="dateText"></span></h3>
+            
+            <div class="input-group">
+                <input type="text" id="clientName" placeholder="Nome do Cliente">
+                <input type="text" id="serviceDescription" placeholder="Descrição do Serviço">
+            </div>
+            
+            <div class="modal-btns">
+                <button id="saveButton" class="btn-save" onclick="saveAppointment()">Confirmar</button>
+                <button id="deleteButton" class="btn-delete" onclick="deleteAppointment()">Excluir</button>
+                <button id="cancelButton" class="btn-cancel" onclick="closeModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Registo do Service Worker para o App funcionar offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("App W.I.L registado com sucesso!"))
+            .catch(err => console.log("Erro ao registar App:", err));
+        }
+    </script>
+</body>
+</html>
